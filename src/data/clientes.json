@@ -33,5 +33,12 @@
     "celular": "31334503",
     "foto": "C:\\Users\\pc\\Pictures\\Screenshots\\Captura de pantalla (1).png",
     "maleta": false
+  },
+  {
+    "nombre": "nicolas",
+    "cedula": "11",
+    "celular": "33",
+    "foto": "C:\\Users\\pc\\Documents\\images\\Captura de pantalla (1).png",
+    "maleta": true
   }
 ]

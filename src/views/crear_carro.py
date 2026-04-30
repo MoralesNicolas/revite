@@ -6,7 +6,7 @@ HORARIOS = ["05:00", "05:30", "06:00"]
 
 
 def crear_carro(page: ft.Page, data):
-    page.title = "Registro de Vehículo"
+    page.title = "Registro de Vehiculo"
     page.bgcolor = ft.Colors.BLUE_GREY_900
     page.horizontal_alignment = "center"
     page.vertical_alignment = "center"

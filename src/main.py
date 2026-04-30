@@ -199,32 +199,67 @@ def main(page: ft.Page):
             cedula.value = ""
             nombre.value = ""
             celular.value = ""
+        def cerrar_banner(e,banner):
+            banner.open = False
+            page.update()
+        def mostrar_error(msg):
+            mostrar_baners(msg, ft.Colors.RED)
+        def mostrar_exito(msg):
+            mostrar_baners(msg, ft.Colors.GREEN)
+        def mostrar_baners(msg,color):
+            banner = ft.Banner(
+                bgcolor=color,
+                content=ft.Text(msg, color="white"),
+                actions=[
+                    ft.TextButton("OK", on_click=lambda e: cerrar_banner(e,banner))
+                ],
+            )
+    
+            page.show_dialog(banner)
+            banner.open = True
+            page.update()
+        def validar_reserva(func):
+            def wrapper(e):
+                nonlocal carro_seleccionado
 
+                if not carro_seleccionado:
+                    mostrar_error("Debes seleccionar un carro")
+                    return
+
+                if cedula.value not in clientes:
+                    mostrar_error("Cliente no registrado")
+                    return
+
+                if not destino_group.value:
+                    mostrar_error("Debes seleccionar un destino")
+                    return
+
+                if not horario_group.value:
+                    mostrar_error("Debes seleccionar una hora")
+                    return
+
+                return func(e)
+
+            return wrapper
+        def validar_capacidad(func):
+            def wrapper(e):
+                nonlocal carro_seleccionado
+
+                conteo = contar_carro()
+                placa = carro_seleccionado.data
+
+                if conteo.get(placa, 0) >= 4:
+                    mostrar_error("Carro a maxima capacidad")
+                    return
+
+                return func(e)
+
+            return wrapper
+        @validar_capacidad
+        @validar_reserva
         def reservar(e):
             nonlocal carro_seleccionado
-            if not carro_seleccionado:
-                page.show_dialog(ft.SnackBar(ft.Text("Debes seleccionar un carro"), bgcolor="red"))
-                return
-            placa = carro_seleccionado.data
-            conteo = contar_carro()
-            if conteo.get(placa, 0) >= 4:
-                page.show_dialog(ft.SnackBar(ft.Text("Carro a maxima capacidad"), bgcolor="red"))
-                return
-
-            if cedula.value not in clientes:
-                page.show_dialog(ft.SnackBar(ft.Text("Cliente no registrado"), bgcolor="red"))
-                return
-
-            if not destino_group.value:
-                page.show_dialog(ft.SnackBar(ft.Text("Debes seleccionar un destino"), bgcolor="red"))
-                return
-
             hora_seleccionada = horario_group.value
-
-            if not hora_seleccionada:
-                page.show_dialog(ft.SnackBar(ft.Text("Debes seleccionar una hora"), bgcolor="red"))
-                return
-
             cliente_obj = clientes[cedula.value]
 
             reserva_obj = Reservas(
@@ -236,7 +271,7 @@ def main(page: ft.Page):
             )
 
             reserva_obj.guardar_json("src/data/reservas.json")
-            page.show_dialog(ft.SnackBar(ft.Text("Reserva guardada con exito"), bgcolor="green"))
+            mostrar_exito("Mensaje guardado con exito")
             horario_group.value = None
             destino_group.value = None
             carro_seleccionado.bgcolor = C_BG_ACCENT

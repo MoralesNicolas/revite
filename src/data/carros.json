@@ -76,5 +76,11 @@
     "puestos": 4,
     "cupos": 0,
     "horario": "05:00"
+  },
+  {
+    "placa": "423",
+    "puestos": 3,
+    "cupos": 0,
+    "horario": "05:00"
   }
 ]
